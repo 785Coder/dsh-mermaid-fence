@@ -1,5 +1,7 @@
 # dsh-mermaid-fence
 
+English | [简体中文](./README.zh.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 Render ```` ```mermaid ```` and ```` ```mmd ```` fences in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web chat as inline SVG diagrams, **in place** — not appended at the end of the turn.
@@ -107,6 +109,43 @@ The engine is served with `Cache-Control: immutable`, but the Host half keys its
 [MIT](./LICENSE) © 2026 785Coder
 
 Bundles [Mermaid](https://github.com/mermaid-js/mermaid) (MIT) and its dependencies. See `vendor/mermaid.js` for the bundled license notices.
+
+## Branch protection & merge strategy
+
+`main` is protected, so every change lands through a pull request.
+
+### Required on `main`
+
+| Rule | Setting | Effect |
+|---|---|---|
+| Pull request required | ✅ | Nothing is pushed to `main` directly |
+| Required status checks | `Verify (Node 22)`, `Verify (Node 24)` | Both CI jobs must pass |
+| Require branches to be up to date | ✅ | A stale branch is rejected until it rebases on `main` |
+| Conversation resolution | ✅ | Every review comment must be resolved |
+| Dismiss stale reviews | ✅ | A new commit invalidates earlier approvals |
+| Force pushes | ❌ | `git push --force` is rejected |
+| Branch deletion | ❌ | `main` cannot be deleted |
+| Admin enforcement | ⚠️ Off | Maintainers can bypass; GitHub records each bypass |
+
+### Merge strategy
+
+| Method | Allowed | Why |
+|---|---|---|
+| **Squash merge** | ✅ | Default — one commit per pull request |
+| **Rebase merge** | ✅ | For a series that deserves its own commits |
+| **Merge commit** | ❌ | Keeps history linear, with no diamond graphs |
+| **Delete branch on merge** | ✅ | The head branch is removed automatically |
+| **Auto-merge** | ✅ | Merges as soon as the required checks pass |
+
+### Commit messages
+
+[Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<type>(<scope>): <subject>
+```
+
+Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf`, `ci`.
 
 ## Contributing
 
