@@ -1,0 +1,33 @@
+version: 2
+
+updates:
+  # Keep the vendored Mermaid engine current. `scripts/build-vendor.sh` reads
+  # the version from `devDependencies`, so a bump here is all a rebuild needs.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    labels:
+      - dependencies
+    groups:
+      # esbuild and mermaid are rebuilt together; a single PR keeps the
+      # vendored artifact and the manifest in one reviewable change.
+      vendor:
+        patterns:
+          - esbuild
+          - mermaid
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+      include: scope
+    labels:
+      - ci
