@@ -1,0 +1,88 @@
+name: Bug report
+description: Report a diagram that renders wrong, a crash, or a console error
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. For a **security** issue, do not use this form —
+        see [SECURITY.md](https://github.com/785Coder/dsh-mermaid-fence/blob/main/SECURITY.md).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you see, and what did you expect instead?
+      placeholder: The fence shows the red error row instead of the diagram.
+    validations:
+      required: true
+
+  - type: textarea
+    id: fence
+    attributes:
+      label: The Mermaid fence
+      description: Paste the exact fence body. A minimal reproduction gets fixed fastest.
+      render: markdown
+      placeholder: |
+        ```mermaid
+        graph TD
+          A --> B
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console
+      description: Paste any error, including the stack trace.
+      render: shell
+
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH version
+      description: Output of `dsh --version`.
+      placeholder: 0.2.2-rc.5
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      description: From the profile's `package.json`, or the commit you installed.
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Chrome 131 / Firefox 133 / Safari 18
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is the plugin installed
+      options:
+        - github:785Coder/dsh-mermaid-fence
+        - Local path (link:)
+        - Local tarball (npm pack)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I restarted `dsh web` after installing
+          required: true
+        - label: I hard-refreshed the page
+          required: true
+        - label: I searched existing issues for the same problem
+          required: true

@@ -107,3 +107,11 @@ The engine is served with `Cache-Control: immutable`, but the Host half keys its
 [MIT](./LICENSE) © 2026 785Coder
 
 Bundles [Mermaid](https://github.com/mermaid-js/mermaid) (MIT) and its dependencies. See `vendor/mermaid.js` for the bundled license notices.
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) for the development setup and the pull-request checklist, and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) for the community standards.
+
+- **Security issues** — report privately, see [SECURITY.md](./SECURITY.md).
+- **Bugs and features** — use the [issue templates](https://github.com/785Coder/dsh-mermaid-fence/issues/new/choose).
+

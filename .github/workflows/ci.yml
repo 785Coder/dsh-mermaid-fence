@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # package.json declares `^22.19.0 || >=24.0.0`.
+        node: ['22', '24']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Syntax check
+        run: |
+          node --check index.js
+          node --check client.js
+
+      - name: Validate package manifest
+        run: |
+          node -e "
+            const pkg = require('./package.json');
+            const required = ['name', 'version', 'description', 'license', 'type', 'exports', 'files', 'dsh'];
+            const missing = required.filter(k => pkg[k] === undefined);
+            if (missing.length > 0) {
+              console.error('Missing manifest fields:', missing.join(', '));
+              process.exit(1);
+            }
+            if (pkg.license !== 'MIT') {
+              console.error('Expected MIT license, got', pkg.license);
+              process.exit(1);
+            }
+            console.log('Manifest OK:', pkg.name + '@' + pkg.version);
+          "
+
+      - name: Verify vendored engine is intact
+        run: |
+          test -s vendor/mermaid.js || { echo "vendor/mermaid.js is missing or empty"; exit 1; }
+          test -s vendor/mermaid.js.gz || { echo "vendor/mermaid.js.gz is missing or empty"; exit 1; }
+          gzip -t vendor/mermaid.js.gz
+          # The bundle must assign the global itself; esbuild's --global-name
+          # would wrap it as { default: … } and the browser half reads undefined.
+          grep -q 'globalThis.__dshMermaid=' vendor/mermaid.js || {
+            echo "vendor/mermaid.js does not assign globalThis.__dshMermaid"
+            exit 1
+          }
+          if grep -q '^var __dshMermaid' vendor/mermaid.js; then
+            echo "vendor/mermaid.js is wrapped by --global-name; rebuild with scripts/build-vendor.sh"
+            exit 1
+          fi
+          echo "Vendored engine OK ($(du -h vendor/mermaid.js | cut -f1) raw, $(du -h vendor/mermaid.js.gz | cut -f1) gzip)"
+
+      - name: Verify the published tarball
+        run: |
+          npm pack --dry-run 2>&1 | tee /tmp/pack.log
+          for file in index.js client.js cordis.patch.yml package.json vendor/mermaid.js vendor/mermaid.js.gz; do
+            grep -q "$file" /tmp/pack.log || { echo "Missing from tarball: $file"; exit 1; }
+          done
+          if grep -q "node_modules" /tmp/pack.log; then
+            echo "node_modules leaked into the tarball"
+            exit 1
+          fi
+          echo "Tarball contents OK"

@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest a capability the plugin should have
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, check the **Known limitations** section of the README —
+        some gaps are deliberate (engine size, assistant-only scope, no export).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that the plugin does not support?
+      placeholder: I want to export a diagram as PNG to paste into a document.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work? A concrete interaction beats a general wish.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches, and why they do not fit.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, DSH version, diagram type, anything else relevant.
