@@ -110,43 +110,6 @@ The engine is served with `Cache-Control: immutable`, but the Host half keys its
 
 Bundles [Mermaid](https://github.com/mermaid-js/mermaid) (MIT) and its dependencies. See `vendor/mermaid.js` for the bundled license notices.
 
-## Branch protection & merge strategy
-
-`main` is protected, so every change lands through a pull request.
-
-### Required on `main`
-
-| Rule | Setting | Effect |
-|---|---|---|
-| Pull request required | ✅ | Nothing is pushed to `main` directly |
-| Required status checks | `Verify (Node 22)`, `Verify (Node 24)` | Both CI jobs must pass |
-| Require branches to be up to date | ✅ | A stale branch is rejected until it rebases on `main` |
-| Conversation resolution | ✅ | Every review comment must be resolved |
-| Dismiss stale reviews | ✅ | A new commit invalidates earlier approvals |
-| Force pushes | ❌ | `git push --force` is rejected |
-| Branch deletion | ❌ | `main` cannot be deleted |
-| Admin enforcement | ⚠️ Off | Maintainers can bypass; GitHub records each bypass |
-
-### Merge strategy
-
-| Method | Allowed | Why |
-|---|---|---|
-| **Squash merge** | ✅ | Default — one commit per pull request |
-| **Rebase merge** | ✅ | For a series that deserves its own commits |
-| **Merge commit** | ❌ | Keeps history linear, with no diamond graphs |
-| **Delete branch on merge** | ✅ | The head branch is removed automatically |
-| **Auto-merge** | ✅ | Merges as soon as the required checks pass |
-
-### Commit messages
-
-[Conventional Commits](https://www.conventionalcommits.org/):
-
-```
-<type>(<scope>): <subject>
-```
-
-Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf`, `ci`.
-
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) for the development setup and the pull-request checklist, and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) for the community standards.

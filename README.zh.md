@@ -110,43 +110,6 @@ npm run build:vendor -- 12.3.0
 
 打包了 [Mermaid](https://github.com/mermaid-js/mermaid)（MIT）及其依赖。内置的许可证声明见 `vendor/mermaid.js`。
 
-## 分支保护与合并策略
-
-`main` 已开启保护，所有变更都必须通过 Pull Request 合入。
-
-### `main` 上的强制规则
-
-| 规则 | 设置 | 效果 |
-|---|---|---|
-| 必须走 PR | ✅ | 无法直接推送到 `main` |
-| 必须通过状态检查 | `Verify (Node 22)`、`Verify (Node 24)` | 两个 CI 任务都必须通过 |
-| 分支必须是最新的 | ✅ | 分支落后于 `main` 时，需先变基才能合并 |
-| 必须解决对话 | ✅ | 每条审查评论都必须标记为已解决 |
-| 过期审查失效 | ✅ | 新提交会使先前的批准失效 |
-| 允许强制推送 | ❌ | `git push --force` 会被拒绝 |
-| 允许删除分支 | ❌ | `main` 无法被删除 |
-| 管理员强制 | ⚠️ 关闭 | 维护者可绕过，GitHub 会记录每次绕过 |
-
-### 合并策略
-
-| 方式 | 允许 | 理由 |
-|---|---|---|
-| **Squash merge**（压缩合并） | ✅ | 默认方式——每个 PR 对应一个提交 |
-| **Rebase merge**（变基合并） | ✅ | 用于每个提交都值得保留的系列改动 |
-| **Merge commit**（合并提交） | ❌ | 保持线性历史，不产生菱形图 |
-| **合并后删分支** | ✅ | 自动删除源分支 |
-| **自动合并** | ✅ | 必需检查通过后自动合并 |
-
-### 提交信息
-
-采用 [Conventional Commits](https://www.conventionalcommits.org/) 规范：
-
-```
-<type>(<scope>): <subject>
-```
-
-类型：`feat`、`fix`、`docs`、`refactor`、`test`、`chore`、`perf`、`ci`。
-
 ## 贡献
 
 欢迎贡献。开发环境搭建和 PR 检查清单见 [CONTRIBUTING.md](./CONTRIBUTING.md)，社区行为规范见 [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)。
