@@ -104,15 +104,15 @@ npm run build:vendor -- 12.3.0
 - **没有导出功能。** 目前没有 PNG/SVG 下载操作。
 - **仅助手回复生效。** 见[生效范围](#生效范围)。
 
-## 许可证
-
-[MIT](./LICENSE) © 2026 785Coder
-
-打包了 [Mermaid](https://github.com/mermaid-js/mermaid)（MIT）及其依赖。内置的许可证声明见 `vendor/mermaid.js`。
-
 ## 贡献
 
 欢迎贡献。开发环境搭建和 PR 检查清单见 [CONTRIBUTING.md](./CONTRIBUTING.md)，社区行为规范见 [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)。
 
 - **安全问题** —— 请私下报告，见 [SECURITY.md](./SECURITY.md)。
 - **缺陷与功能请求** —— 使用 [Issue 模板](https://github.com/785Coder/dsh-mermaid-fence/issues/new/choose)。
+
+## 许可证
+
+[MIT](./LICENSE) © 2026 785Coder
+
+打包了 [Mermaid](https://github.com/mermaid-js/mermaid)（MIT）及其依赖。内置的许可证声明见 `vendor/mermaid.js`。
