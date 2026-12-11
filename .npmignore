@@ -1,0 +1,29 @@
+# npm publishes the allowlist in package.json `files`, which takes precedence
+# over this file. This list is kept as documentation and as a fallback if the
+# `files` field is ever removed.
+
+# Dependencies
+node_modules/
+
+# Package artifacts
+*.tgz
+
+# Version control and CI
+.git/
+.github/
+.gitignore
+
+# Build scratch
+vendor/entry.mjs
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
