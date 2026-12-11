@@ -1,0 +1,57 @@
+{
+  "name": "dsh-mermaid-fence",
+  "version": "0.1.0",
+  "description": "Render mermaid fences in DSH Web chat as inline SVG diagrams",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "scripts/build-vendor.sh",
+    "vendor/mermaid.js",
+    "vendor/mermaid.js.gz",
+    "LICENSE",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build:vendor": "bash scripts/build-vendor.sh"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "mermaid": "^12.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/785Coder/dsh-mermaid-fence.git"
+  },
+  "bugs": {
+    "url": "https://github.com/785Coder/dsh-mermaid-fence/issues"
+  },
+  "homepage": "https://github.com/785Coder/dsh-mermaid-fence#readme",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "mermaid",
+    "diagram",
+    "markdown"
+  ],
+  "license": "MIT"
+}
