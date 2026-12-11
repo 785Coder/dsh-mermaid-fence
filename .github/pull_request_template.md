@@ -9,8 +9,8 @@
 ## How was it verified?
 
 <!--
-Check what you actually did. "Works in isolation" is not verification --
-the plugin runs inside a real DSH Web page.
+List what you actually did. "Works in isolation" is not verification — the
+plugin runs inside a real DSH Web page.
 -->
 
 - [ ] `node --check index.js && node --check client.js`
@@ -21,10 +21,10 @@ the plugin runs inside a real DSH Web page.
 
 ## Screenshots
 
-<!-- Before/after for any visual change. Delete if not applicable. -->
+<!-- Before and after for any visual change. Delete this section if it does not apply. -->
 
 ## Checklist
 
-- [ ] `README.md` updated for any behaviour change
+- [ ] `README.md` and `README.zh.md` updated for any behaviour change
 - [ ] Commits follow [Conventional Commits](https://www.conventionalcommits.org/)
 - [ ] No new runtime dependency added to the client bundle

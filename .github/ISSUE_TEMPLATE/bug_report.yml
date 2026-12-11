@@ -67,7 +67,7 @@ body:
   - type: dropdown
     id: install
     attributes:
-      label: How is the plugin installed
+      label: How did you install the plugin?
       options:
         - github:785Coder/dsh-mermaid-fence
         - Local path (link:)

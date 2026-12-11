@@ -54,7 +54,7 @@ jobs:
           test -s vendor/mermaid.js.gz || { echo "vendor/mermaid.js.gz is missing or empty"; exit 1; }
           gzip -t vendor/mermaid.js.gz
           # The bundle must assign the global itself; esbuild's --global-name
-          # would wrap it as { default: … } and the browser half reads undefined.
+          # would wrap it as { default: … } and the browser side reads undefined.
           grep -q 'globalThis.__dshMermaid=' vendor/mermaid.js || {
             echo "vendor/mermaid.js does not assign globalThis.__dshMermaid"
             exit 1
