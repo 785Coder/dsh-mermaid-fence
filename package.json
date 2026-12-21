@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.0",
-    "mermaid": "^12.3.0"
+    "mermaid": "^13.0.0"
   },
   "repository": {
     "type": "git",
